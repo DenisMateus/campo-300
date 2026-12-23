@@ -2,12 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Campo 300 Airsoft</title>
-<meta name="claude:search" content="Jogo de tiro em primeira pessoa (FPS) de airsoft em 3D, jogável no navegador com teclado e mouse. Dois esquadrões de 5, Alpha e Bravo, com bots nas vagas, disputam mata-mata ou dominação numa arena de 300 por 300 metros ao fim da tarde, com comandos de esquadrão, pings, bússola e hop-up ajustável. First-person airsoft shooter made with three.js.">
+<meta name="claude:search" content="Jogo de tiro em primeira pessoa (FPS) de airsoft em 3D, jogável no navegador com teclado e mouse ou, no celular, com botões na tela. Dois esquadrões de 5, Alpha e Bravo, com bots nas vagas, disputam mata-mata ou dominação numa arena de 300 por 300 metros ao fim da tarde, com comandos de esquadrão, pings, bússola e hop-up ajustável. First-person airsoft shooter made with three.js.">
+<meta name="theme-color" content="#1b1a17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-BsjP8mNG.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dp6scYRA.css">
+  <script type="module" crossorigin src="./assets/index-BIwSR-uh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C4v18n1S.css">
 </head>
 <body data-screen="loading">
 <canvas id="view"></canvas>
@@ -23,7 +27,13 @@
   <div id="rules"><div><div class="label" id="ml">Modo de partida</div><div class="seg n2" role="radiogroup" aria-labelledby="ml"><button type="button" role="radio" data-mode="tdm">Mata-mata</button><button type="button" role="radio" data-mode="dom">Dominação</button></div></div><label class="check"><input id="ff" type="checkbox"> Fogo amigo elimina aliados</label></div>
   <div><button id="play" class="main" type="submit">Jogar</button><p id="note" class="note" role="status"></p></div>
   <div><div class="label" id="ql">Qualidade gráfica</div><div class="seg n3" role="radiogroup" aria-labelledby="ql"><button type="button" role="radio" data-q="baixo">Baixo</button><button type="button" role="radio" data-q="medio">Médio</button><button type="button" role="radio" data-q="alto">Alto</button></div></div>
-  <details><summary>Controles</summary><dl class="keys">
+  <details><summary>Controles</summary><dl class="keys tips">
+    <dt>Esquerda</dt><dd>Arraste para andar; até o fim, corre</dd>
+    <dt>Direita</dt><dd>Arraste para olhar</dd>
+    <dt>Tiro</dt><dd>Segure; arraste junto para mirar</dd>
+    <dt>Hop</dt><dd>Muda o hop-up de 0 a 10</dd>
+    <dt>Squad</dt><dd>Abre as ordens do esquadrão</dd>
+  </dl><dl class="keys desk">
     <dt>WASD</dt><dd>Mover</dd><dt>Shift</dt><dd>Correr</dd>
     <dt>Espaço</dt><dd>Pular</dd><dt>C</dt><dd>Agachar</dd>
     <dt>Clique esq.</dt><dd>Atirar</dd><dt>Clique dir.</dt><dd>Mirar</dd>
@@ -47,7 +57,7 @@
 <section id="paused" class="screen"><div class="panel">
   <h2 id="pauseTitle">Jogo pausado</h2>
   <div class="stack"><button id="resume" class="main" type="button">Continuar</button><button id="restart" class="ghost" type="button">Reiniciar partida</button><button id="toMenu" class="ghost" type="button">Sair para o menu</button></div>
-  <div><label class="label" for="sens">Sensibilidade do mouse <span id="sensVal"></span></label><input id="sens" type="range" min="0.2" max="3" step="0.1"></div>
+  <div><label class="label" for="sens">Sensibilidade da mira <span id="sensVal"></span></label><input id="sens" type="range" min="0.2" max="3" step="0.1"></div>
   <p id="pauseNote" class="note" role="status"></p>
 </div></section>
 
@@ -68,5 +78,19 @@
   <div id="board" class="board" hidden></div>
   <div id="out"><b>HIT!</b><span id="outSub"></span></div>
 </div>
+<div id="touch">
+  <div id="stick"><i id="knob"></i></div>
+  <button type="button" class="tb fire" data-b="fire" data-i="fire" aria-label="Atirar"></button>
+  <button type="button" class="tb aim" data-b="aim" data-i="aim" aria-label="Mirar"></button>
+  <button type="button" class="tb jump" data-b="jump" data-i="jump" aria-label="Pular"></button>
+  <button type="button" class="tb crouch" data-b="crouch" data-i="crouch" aria-label="Agachar"></button>
+  <button type="button" class="tb reload" data-b="reload" data-i="reload" aria-label="Recarregar"></button>
+  <button type="button" class="tb hop" data-b="hop" aria-label="Mudar hop-up"><small>Hop</small><b id="hopBtn">5</b></button>
+  <button type="button" class="tb squad" data-b="orders">Squad</button>
+  <button type="button" class="tb scoreb" data-b="board" data-i="board" aria-label="Placar"></button>
+  <button type="button" class="tb pause" data-b="pause" data-i="pause" aria-label="Pausar"></button>
+  <div id="orders" hidden></div>
+</div>
+<div id="rotate"><div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="6" width="20" height="36" rx="3"/><path d="M50 30a20 20 0 0 1-16 24M40 49l-7 5 5 7"/></svg><h2>Vire o celular</h2><p>O jogo é jogado com a tela deitada.</p><button id="turn" type="button" class="main">Virar a tela</button></div></div>
 </body>
 </html>
