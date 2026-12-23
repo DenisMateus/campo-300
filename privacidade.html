@@ -6,7 +6,7 @@
 <h2>Se você entrar com Google ou Facebook</h2>
 <p>O login é feito pelo Firebase Authentication, do Google. Ele recebe do provedor seu nome, e-mail, foto de perfil e um identificador. O jogo grava no banco de dados apenas nickname, partidas, vitórias e hits. O jogo não publica nada na sua rede social.</p>
 <h2>Partidas online</h2>
-<p>Os jogadores se conectam diretamente uns aos outros, então os participantes de uma sala podem ver o endereço IP dos demais. O servidor público do PeerJS é usado para iniciar a conexão.</p>
+<p>Os jogadores se conectam diretamente uns aos outros, então os participantes de uma sala podem ver o endereço IP dos demais. O servidor público do PeerJS é usado para iniciar a conexão. Se a ligação direta não for possível, as mensagens da partida (nickname, posições e placar) passam por servidores públicos de mensagens (EMQX e HiveMQ), sem criptografia de ponta a ponta. Por isso, não use dados pessoais como nickname.</p>
 <h2>Como excluir seus dados</h2>
 <p>No menu do jogo, abra seu perfil (botão de editar, no canto superior direito) e escolha "Excluir minha conta". O perfil e o cadastro de login são apagados na hora.</p>
 <p><a href="./">Voltar ao jogo</a></p>
