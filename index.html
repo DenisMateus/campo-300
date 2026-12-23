@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campo 300 Airsoft</title>
+<meta name="claude:search" content="Jogo de tiro em primeira pessoa (FPS) de airsoft em 3D, jogável no navegador com teclado e mouse. Dois esquadrões de 5, Alpha e Bravo, com bots nas vagas, disputam mata-mata ou dominação numa arena de 300 por 300 metros ao fim da tarde, com comandos de esquadrão, pings, bússola e hop-up ajustável. First-person airsoft shooter made with three.js.">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-Dficaawa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dp6scYRA.css">
+</head>
+<body data-screen="loading">
+<canvas id="view"></canvas>
+
+<section id="loading" class="screen"><p id="loadText" role="status">Carregando</p><div class="track"><div id="bar"></div></div></section>
+
+<main id="menu" class="screen"><form id="setup" class="panel" autocomplete="off">
+  <h1>Campo 300</h1>
+  <div><label class="label" for="nick">Nickname</label><input id="nick" type="text" maxlength="14" placeholder="Operador" spellcheck="false"></div>
+  <div><div class="label" id="pl">Como jogar</div><div class="seg n3" role="radiogroup" aria-labelledby="pl"><button type="button" role="radio" data-play="solo">Solo com bots</button><button type="button" role="radio" data-play="host">Criar sala</button><button type="button" role="radio" data-play="join">Entrar em sala</button></div></div>
+  <div id="codeRow" hidden><label class="label" for="code">Código da sala</label><input id="code" type="text" maxlength="9" placeholder="AIR-4829" spellcheck="false"></div>
+  <div><div class="label" id="tl">Esquadrão</div><div class="seg n2" role="radiogroup" aria-labelledby="tl"><button type="button" role="radio" data-team="alpha">Alpha (azul, areia)</button><button type="button" role="radio" data-team="bravo">Bravo (vermelho, oliva)</button></div></div>
+  <div id="rules"><div><div class="label" id="ml">Modo de partida</div><div class="seg n2" role="radiogroup" aria-labelledby="ml"><button type="button" role="radio" data-mode="tdm">Mata-mata</button><button type="button" role="radio" data-mode="dom">Dominação</button></div></div><label class="check"><input id="ff" type="checkbox"> Fogo amigo elimina aliados</label></div>
+  <div><button id="play" class="main" type="submit">Jogar</button><p id="note" class="note" role="status"></p></div>
+  <div><div class="label" id="ql">Qualidade gráfica</div><div class="seg n3" role="radiogroup" aria-labelledby="ql"><button type="button" role="radio" data-q="baixo">Baixo</button><button type="button" role="radio" data-q="medio">Médio</button><button type="button" role="radio" data-q="alto">Alto</button></div></div>
+  <details><summary>Controles</summary><dl class="keys">
+    <dt>WASD</dt><dd>Mover</dd><dt>Shift</dt><dd>Correr</dd>
+    <dt>Espaço</dt><dd>Pular</dd><dt>C</dt><dd>Agachar</dd>
+    <dt>Clique esq.</dt><dd>Atirar</dd><dt>Clique dir.</dt><dd>Mirar</dd>
+    <dt>R</dt><dd>Recarregar</dd><dt>H + −</dt><dd>Hop-up</dd>
+    <dt>1</dt><dd>Avançar</dd><dt>2</dt><dd>Manter posição</dd>
+    <dt>3</dt><dd>Reagrupar</dd><dt>4</dt><dd>Marcar inimigo</dd>
+    <dt>Tab</dt><dd>Placar</dd><dt>Esc</dt><dd>Menu</dd>
+  </dl></details>
+</form></main>
+
+<section id="lobby" class="screen"><div class="panel wide">
+  <div><p class="label">Código da sala</p><div class="code"><h2 id="roomCode"></h2><button id="copy" class="ghost" type="button">Copiar código</button><button id="copyLink" class="ghost" type="button">Copiar convite com link</button></div><p id="copied" class="note" role="status"></p></div>
+  <p id="lobbyInfo" class="lead"></p>
+  <div class="teams"><div class="alpha"><h3>Time Alpha</h3><ul id="listA"></ul></div><div class="bravo"><h3>Time Bravo</h3><ul id="listB"></ul></div></div>
+  <p id="lobbyWait" class="note"></p>
+  <div class="stack"><button id="begin" class="main" type="button">Iniciar partida</button><button id="swap" class="ghost" type="button">Trocar de time</button><button id="quit" class="ghost" type="button">Sair da sala</button></div>
+</div></section>
+
+<section id="ready" class="screen center"><div><h2>A partida começou</h2><button id="enter" class="main" type="button">Entrar no campo</button></div></section>
+
+<section id="paused" class="screen"><div class="panel">
+  <h2 id="pauseTitle">Jogo pausado</h2>
+  <div class="stack"><button id="resume" class="main" type="button">Continuar</button><button id="restart" class="ghost" type="button">Reiniciar partida</button><button id="toMenu" class="ghost" type="button">Sair para o menu</button></div>
+  <div><label class="label" for="sens">Sensibilidade do mouse <span id="sensVal"></span></label><input id="sens" type="range" min="0.2" max="3" step="0.1"></div>
+  <p id="pauseNote" class="note" role="status"></p>
+</div></section>
+
+<section id="end" class="screen"><div class="panel wide">
+  <h2 id="endTitle"></h2><p id="endText" class="lead"></p><div id="endTable" class="board"></div><p id="endWait" class="note"></p>
+  <div class="stack"><button id="again" class="main" type="button">Jogar de novo</button><button id="toMenu2" class="ghost" type="button">Sair para o menu</button></div>
+</div></section>
+
+<div id="hud">
+  <div id="tags"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><i></i></div><div id="marker">Hit!</div>
+  <canvas id="compass" aria-hidden="true"></canvas>
+  <div class="corner tl"><div class="score"><span id="sideA" class="alpha">Alpha <b id="sA">0</b></span><span id="sideB" class="bravo">Bravo <b id="sB">0</b></span></div><div class="cap"><span id="clock">10:00</span> <span id="goal"></span></div><div id="radio" role="log"></div></div>
+  <div class="corner tr"><div id="feed" role="log"></div><div id="fps"></div></div>
+  <div class="corner bl"><div class="cap">Hop-up <span id="hopVal"></span></div><div id="hopTicks"></div></div>
+  <div class="corner br" id="ammoBox"><div id="ammoNote" class="cap"></div><div class="big"><span id="ammo">120</span><small> / 120</small></div><div class="cap">BBs no magazine</div></div>
+  <div id="safe">Entrada protegida</div>
+  <div id="board" class="board" hidden></div>
+  <div id="out"><b>HIT!</b><span id="outSub"></span></div>
+</div>
+</body>
+</html>
