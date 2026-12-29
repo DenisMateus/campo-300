@@ -7,7 +7,7 @@
  *   trocada depois que a versão nova inteira já está no aparelho.
  * - Na pasta assets o nome traz um código do conteúdo: o que está guardado nunca envelhece.
  */
-const ENTRY = 'assets/index-BZT-BYWt.js', CORE = ["assets/barlow-semi-condensed-latin-500-normal-G0uxJNrM.woff2","assets/chakra-petch-latin-500-normal-BR1ody1F.woff2","assets/chakra-petch-latin-700-normal-CnDBPjkL.woff2","assets/char-corre-Cgv9uxTb.webp","assets/char-mascarado-C8I41Ue-.webp","assets/char-operador-aHqDKB5j.webp","assets/char-tatuado-cb_vCi-q.webp","assets/char-tunica-DK2t_fky.webp","assets/index-BZT-BYWt.js","assets/index-CW2vZQBW.css","assets/mapa-campo-XL9z76WY.webp","assets/mapa-galpao-OpHzseZ_.webp","assets/mapa-vale-DRrmwIQ8.webp"], MORE = ["assets/ak-CpBlo6Au.glb","assets/bundler-Bh_vsukO.js","assets/cloud-Bxq884YB.js","assets/corre-XXlqc1uG.glb","assets/galpao-B5rDu3Jr.pak","assets/galpao-B8rMWSKP.js","assets/mascarado-D0YFdQ2c.glb","assets/tatuado-oppGzTnS.glb","assets/tunica-geMngP8T.glb"], LOOSE = ['./', 'baixar.html', 'privacidade.html', ...["icons/apple-180.png","icons/icon-192.png","icons/icon-32.png","icons/icon-48.png","icons/icon-512.png","icons/site.webmanifest"]];
+const ENTRY = 'assets/index-sIS_fU92.js', CORE = ["assets/barlow-semi-condensed-latin-500-normal-G0uxJNrM.woff2","assets/chakra-petch-latin-500-normal-BR1ody1F.woff2","assets/chakra-petch-latin-700-normal-CnDBPjkL.woff2","assets/char-corre-Cgv9uxTb.webp","assets/char-mascarado-C8I41Ue-.webp","assets/char-operador-aHqDKB5j.webp","assets/char-tatuado-cb_vCi-q.webp","assets/char-tunica-DK2t_fky.webp","assets/index-CW2vZQBW.css","assets/index-sIS_fU92.js","assets/mapa-campo-tpbMlBn8.webp","assets/mapa-galpao-OpHzseZ_.webp","assets/mapa-vale-DRrmwIQ8.webp"], MORE = ["assets/ak-CpBlo6Au.glb","assets/bundler-Bh_vsukO.js","assets/campo-DwPyZiUv.js","assets/campo-g-BM96bRVl.pak","assets/campo-p-BVQQ_7nk.pak","assets/cloud-Bxq884YB.js","assets/corre-XXlqc1uG.glb","assets/fflate.module-DlMosshk.js","assets/galpao-RDIOz875.js","assets/galpao-TNztizt5.pak","assets/mascarado-D0YFdQ2c.glb","assets/tatuado-oppGzTnS.glb","assets/texturas-D9verneS.js","assets/texturas-g-11sozNGQ.pak","assets/texturas-p-BHHMEMGn.pak","assets/tunica-geMngP8T.glb"], LOOSE = ['./', 'baixar.html', 'privacidade.html', ...["icons/apple-180.png","icons/icon-192.png","icons/icon-32.png","icons/icon-48.png","icons/icon-512.png","icons/site.webmanifest"]];
 const SHELL = 'campo300-pagina', FILES = 'campo300-arquivos', WAIT = 4000;
 const full = (p) => new URL(p, self.registration.scope).href, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -27,8 +27,8 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('message', (e) => {
   const d = e.data || {}, say = (m) => e.source?.postMessage(m);
-  // o jogo instalado pede para guardar tudo: personagens, mapas e o resto
-  if (d.guardar) e.waitUntil(store([...CORE, ...MORE], (k) => say({ guardado: k })).then(() => say({ guardado: 1, pronto: true })).catch(() => say({ falhou: true })));
+  // o jogo instalado pede para guardar tudo: personagens, mapas (celular: pacotes `-p`; computador: `-g`) e o resto
+  if (d.guardar) e.waitUntil(store([...CORE, ...MORE.filter((f) => !/-[gp]-[\w-]+\.pak$/.test(f) || f.includes(d.leve ? '-p-' : '-g-'))], (k) => say({ guardado: k })).then(() => say({ guardado: 1, pronto: true })).catch(() => say({ falhou: true })));
   // uma página desta mesma versão está aberta: os arquivos das anteriores já podem sair
   if (d.limpar === ENTRY) e.waitUntil((async () => { const keep = new Set([...CORE, ...MORE].map(full)), c = await caches.open(FILES); for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r); })());
 });
