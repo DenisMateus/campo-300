@@ -2,16 +2,16 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacidade no Campo 300</title>
 <style>body{margin:0;background:#1b1a17;color:#f1ebdf;font:17px/1.6 system-ui,sans-serif}main{max-width:66ch;margin:auto;padding:40px 20px}a{color:#ff9a6b}h1{line-height:1.1}h2{margin-top:1.8em}</style></head><body><main>
 <h1>Privacidade no Campo 300</h1>
-<h2>A conta do seu aparelho</h2>
-<p>Na primeira vez em que o jogo abre, ele cria uma conta para o aparelho, sem pedir cadastro. O banco de dados, no Supabase, em São Paulo, guarda um número sorteado que identifica a conta, o nickname, o nível, os totais de partidas, vitórias e hits, as datas de criação e do último uso e um resumo de cada partida: modo, mapa, resultado, hits, duração e data. O jogo não pede nem guarda nome real, telefone, contatos ou localização. Como em qualquer site, o servidor registra por um tempo o endereço IP de quem acessa.</p>
-<p>A chave que prova que a conta é sua fica só no aparelho. Se você limpar os dados do navegador ou trocar de aparelho sem ter entrado com Google ou Facebook, essa conta não pode ser recuperada. As preferências (controles, gráficos, personagem) também ficam só no aparelho.</p>
-<h2>Se você entrar com Google ou Facebook</h2>
-<p>O jogo pode pedir esse login. Ele é feito pelo Supabase, que recebe do Google ou do Facebook seu nome, e-mail, foto de perfil e um identificador, usados só para reconhecer sua conta. A conta do aparelho passa a ser a do login. O jogo não publica nada na sua rede social.</p>
+<h2>Sua conta</h2>
+<p>Para jogar, é preciso entrar com uma conta do Google. O Google passa ao Supabase, serviço que guarda as contas do jogo, seu nome, e-mail, foto de perfil e um identificador, usados só para reconhecer você. O jogo não vê sua senha, não acessa seus e-mails e não publica nada em seu nome.</p>
+<p>O banco de dados, no Supabase, em São Paulo, guarda também seu nickname, o nível, os totais de partidas, vitórias e hits, as datas de criação e do último uso e um resumo de cada partida: modo, mapa, resultado, hits, duração e data. Cada aparelho em que você joga ganha um número sorteado, ligado à sua conta. O jogo não pede telefone, contatos nem localização. Como em qualquer site, o servidor registra por um tempo o endereço IP de quem acessa.</p>
+<p>No jogo instalado no iPhone e no aplicativo Android, a página do Google abre em outra janela. Nesse caso, o comprovante do login pode ficar no banco por até 10 minutos, só até o jogo buscar, e depois é apagado.</p>
+<p>As preferências (controles, gráficos, personagem) ficam só no aparelho. Se o login estiver desligado ou fora do ar, o jogo pode abrir sem ele: a conta então é só do aparelho e passa para o seu login quando você entrar.</p>
 <h2>Partidas online</h2>
 <p>Os jogadores se conectam diretamente uns aos outros, então os participantes de uma sala podem ver o endereço IP dos demais. O servidor público do PeerJS é usado para iniciar a conexão. Se a ligação direta não for possível, as mensagens da partida (nickname, nível, posições e placar) passam por servidores públicos de mensagens (EMQX e HiveMQ), sem criptografia de ponta a ponta. Por isso, não use dados pessoais como nickname.</p>
 <h2>Aplicativo para Android</h2>
 <p>O aplicativo abre este mesmo jogo e segue as mesmas regras. Ele usa somente a internet do aparelho e não pede acesso a câmera, contatos, localização ou arquivos.</p>
 <h2>Como excluir seus dados</h2>
-<p>No menu do jogo, toque no seu nome, no canto superior direito, e escolha "Apagar esta conta" ou, se você entrou com Google ou Facebook, "Excluir minha conta". Tudo o que o banco guarda sobre ela é apagado na hora.</p>
+<p>No menu do jogo, toque no seu nome, no canto superior direito, e escolha "Excluir minha conta" (ou "Apagar esta conta", se você jogou sem login). Tudo o que o banco guarda sobre ela é apagado na hora.</p>
 <p><a href="./">Voltar ao jogo</a></p>
 </main></body></html>

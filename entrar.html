@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Entrando no Campo 300</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1b1a17"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icons/icon-48.png"><link rel="manifest" href="icons/site.webmanifest">
+<style>
+html{height:100%}body{margin:0;min-height:100%;display:grid;place-content:center;background:#1b1a17;color:#f1ebdf;font:19px/1.45 system-ui,sans-serif}main{box-sizing:border-box;width:min(480px,100vw);padding:24px max(22px,env(safe-area-inset-right)) 24px max(22px,env(safe-area-inset-left))}
+img{width:64px;height:64px;display:block;margin-bottom:16px}h1{margin:0 0 .35em;font-size:27px;line-height:1.15}p{margin:0 0 1.1em;color:#d9d1c1}p:empty{display:none}
+.b{display:block;box-sizing:border-box;width:100%;min-height:54px;margin:0 0 10px;padding:14px 18px;border:0;border-radius:9px;background:#ff5a1f;color:#1b0d05;font:700 19px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}.b:hover{background:#ff7a47}.b.f{background:none;border:1px solid #f1ebdf66;color:inherit;font-weight:500}.b.f:hover{background:#f1ebdf18}.b:focus-visible{outline:3px solid #ff9a6b;outline-offset:3px}.b[disabled]{opacity:.6;cursor:wait}
+@media (max-height:460px){main{width:min(660px,100vw);padding-top:14px;padding-bottom:14px}img{display:none}h1{font-size:24px}p{font-size:17px;margin-bottom:.9em}#b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.b{min-height:48px;padding:10px 14px;margin:0}}
+</style></head><body><main><img src="icons/icon-192.png" alt=""><h1 id="t">Entrando no Campo 300</h1><p id="p" role="status">Só um instante.</p><div id="b"></div></main>
+<script>
+/*
+ * O Google devolve a pessoa para cá, com a prova do login no fim do endereço (#id_token=...).
+ * Se foi este navegador que pediu, a prova segue para o jogo. Se foi o jogo instalado no
+ * iPhone ou o aplicativo Android, que não enxergam esta janela, ela pede confirmação e
+ * deixa a prova no banco para o jogo buscar (ver src/cloud.js e supabase/entradas.sql).
+ */
+(() => {
+  const URL_ = 'https://osgbyunvxxtgbfaeuaas.supabase.co', KEY = 'sb_publishable_S-DOLKS8iQo-g7pnDLg4EQ_RPmWkKv9', $ = (i) => document.getElementById(i), q = new URLSearchParams(location.hash.slice(1)), s = new URLSearchParams(location.search), estado = q.get('state') || s.get('state') || '', prova = q.get('id_token') || '', erro = q.get('error') || s.get('error') || '', app = /Android/.test(navigator.userAgent);
+  history.replaceState(null, '', location.pathname); // a prova não fica no endereço nem no histórico
+  const show = (t, p, ...b) => { $('t').textContent = t; $('p').textContent = p; $('b').replaceChildren(...b); }, btn = (t, f, c = '') => { const e = document.createElement(typeof f === 'string' ? 'a' : 'button'); e.className = `b ${c}`; e.textContent = t; if (typeof f === 'string') e.href = f; else { e.type = 'button'; e.onclick = () => f(e); } return e; };
+  let mine = null; try { mine = JSON.parse(localStorage.getItem('campo300.entrada')); } catch { /* sem armazenamento */ }
+  if (estado && mine && mine.estado === estado) { try { sessionStorage.setItem('campo300.prova', JSON.stringify({ estado, prova, erro })); location.replace('./' + (/^#sala=/i.test(mine.sala || '') ? mine.sala : '')); return; } catch { show('Não deu para entrar', 'Seu navegador está bloqueando o armazenamento. Saia do modo anônimo e tente de novo.', btn('Voltar para o jogo', './')); return; } }
+  if (!estado || (!prova && !erro)) { show('Campo 300', 'Esta página só serve para terminar o login.', btn('Abrir o jogo', './')); return; }
+  if (erro) { show('Login cancelado', 'Volte para o jogo e tente de novo quando quiser.', ...(app ? [btn('Voltar para o aplicativo', 'campo300://login')] : [])); return; }
+  const done = () => show('Pronto!', app ? 'Volte para o Campo 300. Você já entrou.' : 'Agora feche esta janela, no botão do canto de cima, e volte para o jogo. Você já entrou.', ...(app ? [btn('Voltar para o aplicativo', 'campo300://login')] : []));
+  const send = async (e) => {
+    e.disabled = true; $('p').textContent = 'Entrando.'; let ok = false; for (let i = 0; i < 3 && !ok; i++) try { const r = await fetch(`${URL_}/rest/v1/rpc/entrada_deixa`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ estado, prova }) }); ok = r.ok; if (!ok && r.status < 500) break; } catch { await new Promise((r) => setTimeout(r, 900)); }
+    if (ok) done(); else show('Não deu para voltar ao jogo', 'Abra o jogo direto no navegador e entre por lá:', btn('Abrir no navegador', './'));
+  };
+  show('Falta só voltar ao jogo', 'Você apertou "Continuar com o Google" no Campo 300 agora há pouco, neste aparelho? Se alguém te mandou um link para chegar aqui, não confirme.', btn('Sim, fui eu', send), btn('Não fui eu', () => show('Nada foi feito', 'Pode fechar esta página.'), 'f'));
+})();
+</script></body></html>
