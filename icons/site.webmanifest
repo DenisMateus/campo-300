@@ -1,7 +1,12 @@
 {
+ "id": "/campo-300/",
  "name": "Campo 300 Airsoft",
  "short_name": "Campo 300",
+ "description": "Jogo de airsoft em 3D, grátis e sem anúncios. Jogue sozinho com bots ou com amigos, em três mapas, com mouse e teclado, controle ou na tela do celular.",
  "lang": "pt-BR",
+ "categories": [
+  "games"
+ ],
  "start_url": "../",
  "scope": "../",
  "display": "fullscreen",
@@ -24,6 +29,29 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "tela-1.jpg",
+   "sizes": "1280x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Campo 300, mata-mata de 5 contra 5"
+  },
+  {
+   "src": "tela-2.jpg",
+   "sizes": "1280x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Galpão X1, um contra um"
+  },
+  {
+   "src": "tela-3.jpg",
+   "sizes": "1280x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Vale da Favela, polícia e ladrão"
   }
  ]
 }
